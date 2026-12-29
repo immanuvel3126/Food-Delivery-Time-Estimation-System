@@ -1,0 +1,10 @@
+# Official Streamlit theme configuration
+# Pins the application to a clean light theme so text colors never collide
+# with light sidebar/card surfaces when the OS or browser uses dark mode.
+[theme]
+base = "light"
+primaryColor = "#0F766E"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F8FAFC"
+textColor = "#222222"
+font = "sans serif"

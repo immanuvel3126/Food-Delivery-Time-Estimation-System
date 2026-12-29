@@ -1,0 +1,289 @@
+{
+  "project": "Food Delivery Time Estimation System",
+  "trained_at_utc": "2026-12-29T08:10:51.856966+00:00",
+  "dataset_filename": "06_food_delivery_time.csv",
+  "dataset_note": "The starter internship dataset (06_food_delivery_time.csv) is synthetic and intended for educational/portfolio demonstration.",
+  "raw_shape": {
+    "rows": 5000,
+    "cols": 8
+  },
+  "cleaned_shape": {
+    "rows": 5000,
+    "cols": 7
+  },
+  "train_rows": 4000,
+  "test_rows": 1000,
+  "test_size": 0.2,
+  "random_state": 42,
+  "target_column": "delivery_time_min",
+  "best_model_name": "Linear Regression",
+  "best_model_file": "best_model.joblib",
+  "best_model_metrics": {
+    "MAE": 3.0704,
+    "RMSE": 3.8642,
+    "R2": 0.9545
+  },
+  "saved_models": {
+    "Linear Regression": "linear_regression.joblib",
+    "K-Nearest Neighbors Regressor": "k_nearest_neighbors_regressor.joblib",
+    "Decision Tree Regressor": "decision_tree_regressor.joblib",
+    "Random Forest Regressor": "random_forest_regressor.joblib"
+  },
+  "feature_schema": {
+    "target_column": "delivery_time_min",
+    "target_stats": {
+      "min": 8.3,
+      "max": 133.1,
+      "mean": 56.84,
+      "median": 56.5,
+      "std": 18.09
+    },
+    "feature_order": [
+      "preparation_time_min",
+      "distance_km",
+      "traffic",
+      "weather",
+      "active_orders_nearby",
+      "order_hour"
+    ],
+    "numerical_columns": [
+      "preparation_time_min",
+      "distance_km",
+      "active_orders_nearby",
+      "order_hour"
+    ],
+    "categorical_columns": [
+      "traffic",
+      "weather"
+    ],
+    "inferred_roles": {
+      "distance": "distance_km",
+      "prep_time": "preparation_time_min",
+      "traffic": "traffic",
+      "weather": "weather",
+      "order_load": "active_orders_nearby",
+      "order_hour": "order_hour",
+      "order_timestamp": null
+    },
+    "features": {
+      "preparation_time_min": {
+        "name": "preparation_time_min",
+        "label": "Preparation Time (min)",
+        "type": "numerical",
+        "role": "prep_time",
+        "is_integer_like": false,
+        "min": 5.0,
+        "max": 91.5,
+        "median": 16.8,
+        "mean": 19.0248,
+        "std": 9.85
+      },
+      "distance_km": {
+        "name": "distance_km",
+        "label": "Distance (km)",
+        "type": "numerical",
+        "role": "distance",
+        "is_integer_like": false,
+        "min": 0.5,
+        "max": 20.0,
+        "median": 10.225,
+        "mean": 10.2803,
+        "std": 5.589
+      },
+      "traffic": {
+        "name": "traffic",
+        "label": "Traffic",
+        "type": "categorical",
+        "role": "traffic",
+        "categories": [
+          "high",
+          "low",
+          "medium"
+        ],
+        "default": "medium"
+      },
+      "weather": {
+        "name": "weather",
+        "label": "Weather",
+        "type": "categorical",
+        "role": "weather",
+        "categories": [
+          "clear",
+          "rain",
+          "windy"
+        ],
+        "default": "clear"
+      },
+      "active_orders_nearby": {
+        "name": "active_orders_nearby",
+        "label": "Active Orders Nearby",
+        "type": "numerical",
+        "role": "order_load",
+        "is_integer_like": true,
+        "min": 1.0,
+        "max": 11.0,
+        "median": 6.0,
+        "mean": 5.9642,
+        "std": 3.1545
+      },
+      "order_hour": {
+        "name": "order_hour",
+        "label": "Order Hour",
+        "type": "numerical",
+        "role": "order_hour",
+        "is_integer_like": true,
+        "min": 8.0,
+        "max": 23.0,
+        "median": 16.0,
+        "mean": 15.4946,
+        "std": 4.595
+      }
+    }
+  },
+  "cleaning_log": [
+    "Resolved target column: 'delivery_time_min'.",
+    "No exact duplicate rows found.",
+    "Excluded 'order_id' (id columns).",
+    "Final modeling features (6): 4 numerical ['preparation_time_min', 'distance_km', 'active_orders_nearby', 'order_hour'], 2 categorical ['traffic', 'weather']."
+  ],
+  "missing_values_summary": {
+    "order_id": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "preparation_time_min": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "distance_km": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "traffic": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "weather": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "active_orders_nearby": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "order_hour": {
+      "count": 0,
+      "pct": 0.0
+    },
+    "delivery_time_min": {
+      "count": 0,
+      "pct": 0.0
+    }
+  },
+  "duplicate_rows_detected": 0,
+  "flagged_columns": {
+    "id_columns": [
+      "order_id"
+    ],
+    "leakage_columns": [],
+    "constant_columns": []
+  },
+  "outlier_inspection": {
+    "order_id": {
+      "q1": 1250.75,
+      "q3": 3750.25,
+      "iqr": 2499.5,
+      "lower_bound": -2498.5,
+      "upper_bound": 7499.5,
+      "outlier_count": 0,
+      "outlier_pct": 0.0
+    },
+    "preparation_time_min": {
+      "q1": 11.9,
+      "q3": 23.8,
+      "iqr": 11.9,
+      "lower_bound": -5.95,
+      "upper_bound": 41.65,
+      "outlier_count": 163,
+      "outlier_pct": 3.26
+    },
+    "distance_km": {
+      "q1": 5.658,
+      "q3": 15.1,
+      "iqr": 9.442,
+      "lower_bound": -8.506,
+      "upper_bound": 29.264,
+      "outlier_count": 0,
+      "outlier_pct": 0.0
+    },
+    "active_orders_nearby": {
+      "q1": 3.0,
+      "q3": 9.0,
+      "iqr": 6.0,
+      "lower_bound": -6.0,
+      "upper_bound": 18.0,
+      "outlier_count": 0,
+      "outlier_pct": 0.0
+    },
+    "order_hour": {
+      "q1": 12.0,
+      "q3": 19.0,
+      "iqr": 7.0,
+      "lower_bound": 1.5,
+      "upper_bound": 29.5,
+      "outlier_count": 0,
+      "outlier_pct": 0.0
+    },
+    "delivery_time_min": {
+      "q1": 44.0,
+      "q3": 68.6,
+      "iqr": 24.6,
+      "lower_bound": 7.1,
+      "upper_bound": 105.5,
+      "outlier_count": 39,
+      "outlier_pct": 0.78
+    }
+  },
+  "metrics_table": [
+    {
+      "Model": "Linear Regression",
+      "Test_MAE": 3.0704,
+      "Test_RMSE": 3.8642,
+      "Test_R2": 0.9545,
+      "Train_MAE": 3.1851,
+      "Train_RMSE": 3.9934,
+      "Train_R2": 0.9512,
+      "Is_Best": true
+    },
+    {
+      "Model": "Random Forest Regressor",
+      "Test_MAE": 3.6569,
+      "Test_RMSE": 4.6465,
+      "Test_R2": 0.9342,
+      "Train_MAE": 1.8511,
+      "Train_RMSE": 2.3933,
+      "Train_R2": 0.9825,
+      "Is_Best": false
+    },
+    {
+      "Model": "K-Nearest Neighbors Regressor",
+      "Test_MAE": 4.1774,
+      "Test_RMSE": 5.2968,
+      "Test_R2": 0.9144,
+      "Train_MAE": 0.0,
+      "Train_RMSE": 0.0,
+      "Train_R2": 1.0,
+      "Is_Best": false
+    },
+    {
+      "Model": "Decision Tree Regressor",
+      "Test_MAE": 4.8061,
+      "Test_RMSE": 6.1096,
+      "Test_R2": 0.8862,
+      "Train_MAE": 3.1439,
+      "Train_RMSE": 4.0095,
+      "Train_R2": 0.9508,
+      "Is_Best": false
+    }
+  ]
+}

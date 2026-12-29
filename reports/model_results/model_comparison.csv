@@ -1,0 +1,5 @@
+Model,Test_MAE,Test_RMSE,Test_R2,Train_MAE,Train_RMSE,Train_R2,Is_Best
+Linear Regression,3.0704,3.8642,0.9545,3.1851,3.9934,0.9512,True
+Random Forest Regressor,3.6569,4.6465,0.9342,1.8511,2.3933,0.9825,False
+K-Nearest Neighbors Regressor,4.1774,5.2968,0.9144,0.0,0.0,1.0,False
+Decision Tree Regressor,4.8061,6.1096,0.8862,3.1439,4.0095,0.9508,False

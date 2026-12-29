@@ -1,0 +1,47 @@
+{
+  "best_model": "Linear Regression",
+  "selection_criterion": "Lowest held-out Test RMSE (tie-broken by lowest Test MAE, then highest Test R2)",
+  "metrics_note": "All metrics are computed strictly on the held-out test split with no manual alteration.",
+  "models": [
+    {
+      "Model": "Linear Regression",
+      "Test_MAE": 3.0704,
+      "Test_RMSE": 3.8642,
+      "Test_R2": 0.9545,
+      "Train_MAE": 3.1851,
+      "Train_RMSE": 3.9934,
+      "Train_R2": 0.9512,
+      "Is_Best": true
+    },
+    {
+      "Model": "Random Forest Regressor",
+      "Test_MAE": 3.6569,
+      "Test_RMSE": 4.6465,
+      "Test_R2": 0.9342,
+      "Train_MAE": 1.8511,
+      "Train_RMSE": 2.3933,
+      "Train_R2": 0.9825,
+      "Is_Best": false
+    },
+    {
+      "Model": "K-Nearest Neighbors Regressor",
+      "Test_MAE": 4.1774,
+      "Test_RMSE": 5.2968,
+      "Test_R2": 0.9144,
+      "Train_MAE": 0.0,
+      "Train_RMSE": 0.0,
+      "Train_R2": 1.0,
+      "Is_Best": false
+    },
+    {
+      "Model": "Decision Tree Regressor",
+      "Test_MAE": 4.8061,
+      "Test_RMSE": 6.1096,
+      "Test_R2": 0.8862,
+      "Train_MAE": 3.1439,
+      "Train_RMSE": 4.0095,
+      "Train_R2": 0.9508,
+      "Is_Best": false
+    }
+  ]
+}
