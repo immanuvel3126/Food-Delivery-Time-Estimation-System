@@ -1,51 +1,76 @@
 # Food Delivery Time Estimation System
 
-A complete, beginner-friendly, internship-ready **Machine Learning web application** that predicts food delivery duration (in minutes) using pre-delivery order and environment information.
+A complete, internship-ready **Machine Learning web application** that predicts food delivery duration (`delivery_time_min`, in minutes) using pre-delivery order and environmental features.
 
-> **Important Disclosure:** The starter internship dataset (`06_food_delivery_time.csv`) is **synthetic** and provided for educational and portfolio demonstration purposes. This repository does **not** fabricate CSV datasets, predictions, or evaluation metrics.
+- **Live Deployed Application (Public, No Login Required):** https://food-delivery-time-estimation-system.streamlit.app/
+- **GitHub Repository:** `immanuvel3126/Food-Delivery-Time-Estimation-System` (`main` branch)
+
+> **Important Disclosure:** The supplied starter dataset (`06_food_delivery_time.csv`) is **synthetic/simulated** and intended for educational and internship training purposes. It does not represent live operational delivery records. Predicted delivery durations are ML estimates, **not** guaranteed arrival times.
 
 ---
 
 ## Problem Statement
 
-Estimating accurate food delivery arrival times at checkout is critical for customer satisfaction, kitchen planning, and rider dispatch. Underestimating leads to late orders and poor reviews, while overestimating reduces order conversion. The goal is to predict `delivery_time_min` using **only pre-delivery features** available when the initial estimate is made (avoiding data leakage from post-delivery outcomes).
-
----
-
-## Project Objectives
-
-1. Inspect and clean the real supplied CSV dataset (`06_food_delivery_time.csv`) without assuming column names blindly.
-2. Prevent data leakage by excluding IDs/post-delivery columns and fitting all preprocessing pipelines strictly on the training split.
-3. Perform comprehensive Exploratory Data Analysis (EDA) with Matplotlib and Seaborn.
-4. Train and fairly compare four regression algorithms on identical held-out test data.
-5. Evaluate models using MAE, RMSE, and R² Score and persist artifacts with Joblib.
-6. Deploy predictions inside a modern, interactive Streamlit dashboard.
-7. Validate core behavior with automated `pytest` tests.
+Food delivery platforms must provide accurate arrival estimates (ETAs) at checkout using **only** information available before the food leaves the kitchen. Underestimating causes late deliveries and poor customer experience, while overestimating reduces order conversion. This project builds a leakage-free regression pipeline to predict `delivery_time_min` accurately.
 
 ---
 
 ## Features
 
-- **Dynamic Schema Inspection:** Automatically detects actual column names, dtypes, missing values, duplicates, potential leakage columns, and IQR outliers.
-- **Leakage-Free Preprocessing:** Scikit-learn `Pipeline` + `ColumnTransformer` handles median/mode imputation, optional `StandardScaler`, and `OneHotEncoder(handle_unknown="ignore")` fitted only on training data.
-- **Automated EDA Suite:** Generates delivery time distribution, distance/prep-time/traffic/weather/order-load/hour relationships, correlation heatmap, and feature distribution plots in `reports/figures/`.
-- **Fair Model Benchmarking:** Trains Linear Regression, KNN Regressor, Decision Tree Regressor, and Random Forest Regressor on the same train/test split (`random_state=42`).
-- **Real Artifact Saving:** Exports trained `.joblib` pipelines, `model_metadata.json`, CSV/JSON comparison tables, and evaluation charts.
-- **Professional Streamlit App:** Multi-page dashboard featuring dynamic prediction inputs, model selector, KPI cards, evaluation charts, live EDA viewer, and clear disclaimers.
-- **Automated Test Suite:** Verifies dataset loading, model loading, prediction flow, invalid input handling, and missing-model handling.
+- **Dynamic Schema Inspection & Leakage Prevention:** Validates actual CSV columns (`src/data_preprocessing.py`), excludes unique identifiers (`order_id`) and post-delivery leakage fields, and fits all imputers/scalers/encoders strictly on the training split.
+- **Automated EDA Suite:** Generates 10 Matplotlib & Seaborn visualizations (`src/eda.py`) plus a fully executed Jupyter notebook (`notebooks/exploratory_data_analysis.ipynb`).
+- **4-Model Benchmark:** Trains and compares Linear Regression, Random Forest, K-Nearest Neighbors, and Decision Tree regressors on the identical 80/20 split (`random_state=42`).
+- **5-Page Interactive Streamlit Dashboard (`app.py`):**
+  - `Home Dashboard` (KPIs, dataset overview, system status)
+  - `Delivery Time Prediction` (dynamic schema-driven inputs, model selector, `±Test MAE` estimate range, disclaimer)
+  - `Model Performance` (comparison table & evaluation charts)
+  - `Data Analysis` (schema, quality/outlier inspection, EDA charts)
+  - `About Project` (objectives, stack, limitations)
+- **Automated Testing & Full Documentation:** 23 passing `pytest` unit tests, Data Dictionary, Model Comparison Report, Testing Evidence, Technical Report (`.docx` & `.pdf`), and Final Presentation (`.pptx`).
 
 ---
 
 ## Technologies Used
 
-- **Python 3**
-- **Pandas** & **NumPy** — data manipulation and numerical analysis
-- **Scikit-learn** — preprocessing pipelines, regression algorithms, evaluation metrics
-- **Matplotlib** & **Seaborn** — exploratory and evaluation visualizations
-- **Joblib** — saving and loading trained ML pipelines
-- **Streamlit** — interactive web dashboard
-- **Jupyter** — step-by-step EDA notebook
-- **Pytest** — automated unit testing
+- **Python 3.12** | **Pandas** | **NumPy**
+- **Scikit-learn** (`Pipeline`, `ColumnTransformer`, `SimpleImputer`, `StandardScaler`, `OneHotEncoder`)
+- **Matplotlib** & **Seaborn**
+- **Joblib**
+- **Streamlit** (deployed on Streamlit Community Cloud)
+- **Jupyter** & **Pytest**
+
+---
+
+## Dataset Description
+
+- **File:** `data/raw/06_food_delivery_time.csv` (`5,000` rows × `8` columns, `0` missing cells, `0` duplicates)
+- **Target:** `delivery_time_min` (`8.3` – `133.1` min; mean `56.84` min)
+- **Features Used (6):** `preparation_time_min`, `distance_km`, `traffic` (`low`/`medium`/`high`), `weather` (`clear`/`rain`/`windy`), `active_orders_nearby` (`1`–`11`), `order_hour` (`8`–`23`)
+- **Excluded Identifier:** `order_id`
+- See full details in [`docs/data_dictionary.md`](docs/data_dictionary.md).
+
+---
+
+## Model Comparison (Held-Out Test Set: 1,000 Orders)
+
+| Algorithm | Test MAE (min) | Test RMSE (min) | Test R² | Train R² | Best |
+|---|---:|---:|---:|---:|:---:|
+| **Linear Regression** | **3.0704** | **3.8642** | **0.9545** | 0.9512 | **Yes** |
+| Random Forest Regressor | 3.6569 | 4.6465 | 0.9342 | 0.9825 | — |
+| K-Nearest Neighbors Regressor | 4.1774 | 5.2968 | 0.9144 | 1.0000 | — |
+| Decision Tree Regressor | 4.8061 | 6.1096 | 0.8862 | 0.9508 | — |
+
+See full analysis in [`reports/final_model_comparison.md`](reports/final_model_comparison.md).
+
+---
+
+## Dashboard Screenshots
+
+### Home Dashboard (Live)
+![Home Dashboard](reports/screenshots/01_home_dashboard.png)
+
+### Delivery Time Prediction (Live)
+![Delivery Time Prediction](reports/screenshots/02_delivery_time_prediction.png)
 
 ---
 
@@ -53,163 +78,86 @@ Estimating accurate food delivery arrival times at checkout is critical for cust
 
 ```text
 Food_Delivery_Time_Estimation/
-│
-├── app.py                              # Multi-page Streamlit web application
+├── .streamlit/config.toml              # Pinned light theme configuration
+├── app.py                              # 5-page Streamlit web application
 ├── requirements.txt                    # Python dependencies
-├── README.md                           # Project documentation
-├── .gitignore                          # Git ignore rules
-│
-├── data/
-│   └── raw/
-│       ├── .gitkeep
-│       ├── README.md                   # Dataset placement & synthetic disclosure note
-│       └── 06_food_delivery_time.csv   # (Place your supplied dataset here)
-│
+├── README.md
+├── data/raw/
+│   └── 06_food_delivery_time.csv       # Synthetic starter dataset (5,000 rows)
+├── docs/
+│   ├── data_dictionary.md
+│   ├── Final_Technical_Project_Report.docx
+│   ├── Final_Technical_Project_Report.pdf
+│   ├── Food_Delivery_Time_Estimation_Final_Presentation.pptx
+│   └── FINAL_SUBMISSION_CHECKLIST.md
+├── models/
+│   ├── best_model.joblib               # Winning Linear Regression pipeline
+│   ├── linear_regression.joblib
+│   ├── decision_tree_regressor.joblib
+│   ├── k_nearest_neighbors_regressor.joblib
+│   └── model_metadata.json
 ├── notebooks/
-│   └── exploratory_data_analysis.ipynb # Interactive EDA notebook
-│
-├── src/
-│   ├── __init__.py                     # Package initializer
-│   ├── data_preprocessing.py           # Loading, inspection, cleaning, validation & pipelines
-│   ├── eda.py                          # Matplotlib & Seaborn chart generation
-│   ├── train_models.py                 # Trains & saves all 4 ML models + metadata
-│   ├── evaluate_models.py              # MAE, RMSE, R² evaluation & comparison plots
-│   └── prediction.py                   # Joblib loader & validated inference interface
-│
-├── models/                             # Saved .joblib pipelines & model_metadata.json
-│
+│   └── exploratory_data_analysis.ipynb # Executed EDA & preprocessing notebook
 ├── reports/
-│   ├── figures/                        # Saved EDA & evaluation PNG charts
-│   └── model_results/                  # Saved model_comparison.csv & .json
-│
+│   ├── final_model_comparison.md
+│   ├── testing_evidence.md
+│   ├── test_results.txt
+│   ├── figures/                        # 13 EDA & model evaluation PNG charts
+│   ├── model_results/                  # model_comparison.csv & .json
+│   └── screenshots/                    # Live deployed dashboard screenshots
+├── src/
+│   ├── data_preprocessing.py
+│   ├── eda.py
+│   ├── train_models.py
+│   ├── evaluate_models.py
+│   └── prediction.py
 └── tests/
-    └── test_prediction.py              # Automated pytest unit tests
+    └── test_prediction.py              # 23 automated pytest unit tests
 ```
 
 ---
 
-## Installation Instructions
+## Installation & Execution Instructions
 
-### 1. Navigate to the project folder
+### 1. Clone the repository & enter the folder
 ```powershell
-cd Food_Delivery_Time_Estimation
+git clone https://github.com/immanuvel3126/Food-Delivery-Time-Estimation-System.git
+cd Food-Delivery-Time-Estimation-System
 ```
 
 ### 2. Create and activate a virtual environment
-On Windows (PowerShell):
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
-*(If `python` points to the Microsoft Store alias on Windows, use the full Python 3.12 path or `py -3.12 -m venv .venv`.)*
 
 ### 3. Install dependencies
 ```powershell
 pip install -r requirements.txt
 ```
 
----
-
-## Adding the Dataset
-
-Place the internship-provided dataset inside:
-
-```text
-data/raw/06_food_delivery_time.csv
-```
-
-Expected target column: `delivery_time_min`.
-
-Expected information (exact column names are inspected dynamically from the CSV):
-- Restaurant preparation time
-- Delivery distance
-- Traffic level
-- Weather conditions
-- Nearby order load
-- Order hour
-
-> **Note:** Do not fabricate data. If the CSV is not present yet, the project modules and Streamlit UI display helpful setup instructions instead of fake numbers.
-
----
-
-## How to Run the Project
-
-### 1. Inspect the dataset & verify preprocessing
+### 4. Regenerate EDA charts & all 4 trained models
 ```powershell
 python -m src.data_preprocessing
-```
-
-### 2. Generate EDA visualizations
-```powershell
 python -m src.eda
-```
-Charts are saved to `reports/figures/`.
-
-### 3. Train, compare, and save all 4 models
-```powershell
 python -m src.train_models
 ```
-This saves:
-- Trained model pipelines in `models/`
-- Best model as `models/best_model.joblib`
-- Schema & real metrics in `models/model_metadata.json`
-- Evaluation tables in `reports/model_results/`
-- Comparison & residual charts in `reports/figures/`
-
-### 4. Run the Streamlit Web Application
-```powershell
-streamlit run app.py
-```
-Then open the local URL printed in the terminal (typically `http://localhost:8501`).
+> **Note on `models/random_forest_regressor.joblib`:** The trained Random Forest file (`~43.58 MB`) was intentionally skipped from the GitHub upload due to its large file size. Running `python -m src.train_models` regenerates all 4 models locally (including `random_forest_regressor.joblib`).
 
 ### 5. Run automated tests
 ```powershell
-pytest -v
+pytest tests -v
 ```
 
-### 6. Explore the Jupyter Notebook (optional)
+### 6. Run the Streamlit app locally
 ```powershell
-jupyter notebook notebooks/exploratory_data_analysis.ipynb
+streamlit run app.py
 ```
 
 ---
 
-## Machine Learning Algorithms
+## Dataset Limitations
 
-| # | Algorithm | Why It's Included | Feature Scaling |
-|---|---|---|---|
-| 1 | **Linear Regression** | Simple, fast, interpretable baseline for linear trends | Yes (`StandardScaler`) |
-| 2 | **K-Nearest Neighbors Regressor** | Predicts using distance-weighted similar historical orders | Yes (`StandardScaler`) |
-| 3 | **Decision Tree Regressor** | Captures non-linear rules and feature interactions | No |
-| 4 | **Random Forest Regressor** | Bagged ensemble of 200 trees; strong accuracy & stability | No |
-
-All models are evaluated on the **exact same held-out test set** (`test_size=0.2`, `random_state=42`).
-
----
-
-## Evaluation Metrics
-
-- **MAE (Mean Absolute Error):** Average prediction error in minutes. *Lower is better.*
-- **RMSE (Root Mean Squared Error):** Square root of average squared errors; penalizes large errors more heavily. *Lower is better.*
-- **R² Score:** Proportion of variance in delivery time explained by the model. *Higher is better (1.0 is ideal).*
-
-The best model is chosen strictly based on held-out test performance (lowest RMSE, tie-broken by lowest MAE then highest R²).
-
----
-
-## Disclaimer & Limitations
-
-- Predicted delivery times are **estimates**, **not guaranteed arrival times**.
-- The starter dataset (`06_food_delivery_time.csv`) is **synthetic**, so metrics achieved on it do not guarantee identical accuracy on live production delivery systems.
-- External real-time factors (sudden accidents, roadblocks, kitchen bottlenecks, courier GPS position, device outages) are not modeled.
-- Predictions for values far outside the training range or unseen categories may be less reliable.
-
----
-
-## Future Enhancements
-
-- Hyperparameter tuning via `GridSearchCV` / `RandomizedSearchCV` with K-fold cross-validation.
-- Additional algorithms such as `HistGradientBoostingRegressor`, XGBoost, or LightGBM.
-- Real-time weather/traffic API integration and route-based distance features.
-- Quantile regression for probabilistic ETA ranges (e.g., 10th–90th percentile).
-- CI/CD workflow and Docker containerization for cloud deployment.
+- `06_food_delivery_time.csv` is **synthetic**; strong accuracy on it does not guarantee identical real-world performance.
+- `order_hour` only spans `8` to `23` (8:00 AM–11:00 PM).
+- Real-time GPS routing, road incidents, kitchen staffing, and courier batching are not included.

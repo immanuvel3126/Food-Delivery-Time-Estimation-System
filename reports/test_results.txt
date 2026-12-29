@@ -1,0 +1,32 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\imman\OneDrive\Documents\bigbucks project\Food_Delivery_Time_Estimation\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\imman\OneDrive\Documents\bigbucks project\Food_Delivery_Time_Estimation
+plugins: anyio-4.16.0, platformdirs-4.16.0
+collecting ... collected 23 items
+
+tests/test_prediction.py::test_load_dataset_missing_file_raises PASSED   [  4%]
+tests/test_prediction.py::test_load_dataset_empty_file_raises PASSED     [  8%]
+tests/test_prediction.py::test_load_dataset_valid_csv_strips_headers PASSED [ 13%]
+tests/test_prediction.py::test_resolve_target_column_missing_raises PASSED [ 17%]
+tests/test_prediction.py::test_cleaning_excludes_id_and_leakage_columns PASSED [ 21%]
+tests/test_prediction.py::test_missing_model_handling PASSED             [ 26%]
+tests/test_prediction.py::test_corrupted_metadata_raises PASSED          [ 30%]
+tests/test_prediction.py::test_model_training_and_loading_roundtrip PASSED [ 34%]
+tests/test_prediction.py::test_prediction_returns_valid_structure PASSED [ 39%]
+tests/test_prediction.py::test_prediction_handles_unseen_category_and_out_of_range_with_warning PASSED [ 43%]
+tests/test_prediction.py::test_prediction_case_insensitive_category_matching PASSED [ 47%]
+tests/test_prediction.py::test_invalid_input_non_dict_raises PASSED      [ 52%]
+tests/test_prediction.py::test_invalid_input_missing_required_feature_raises PASSED [ 56%]
+tests/test_prediction.py::test_invalid_input_non_numeric_raises PASSED   [ 60%]
+tests/test_prediction.py::test_invalid_input_nan_inf_bool_raises[nan] PASSED [ 65%]
+tests/test_prediction.py::test_invalid_input_nan_inf_bool_raises[inf] PASSED [ 69%]
+tests/test_prediction.py::test_invalid_input_nan_inf_bool_raises[-inf] PASSED [ 73%]
+tests/test_prediction.py::test_invalid_input_nan_inf_bool_raises[True] PASSED [ 78%]
+tests/test_prediction.py::test_invalid_input_negative_distance_raises PASSED [ 82%]
+tests/test_prediction.py::test_invalid_input_order_hour_out_of_bounds_raises[-1] PASSED [ 86%]
+tests/test_prediction.py::test_invalid_input_order_hour_out_of_bounds_raises[24] PASSED [ 91%]
+tests/test_prediction.py::test_invalid_input_order_hour_out_of_bounds_raises[99] PASSED [ 95%]
+tests/test_prediction.py::test_invalid_input_empty_category_raises PASSED [100%]
+
+============================= 23 passed in 46.46s =============================
